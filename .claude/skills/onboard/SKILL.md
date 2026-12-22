@@ -18,7 +18,9 @@ Assistente combinado único. Lê ou escreve `entrada-aios.md` (o intake canônic
 
 ### Etapa 1: Ler o intake
 
-Leia `entrada-aios.md`. Verifique quais seções Q1-Q7 têm conteúdo versus placeholders `[Sua resposta aqui]`.
+Leia AGENTS.md e aplique suas regras de segurança. Antes de coletar respostas, avise para anonimizar exemplos e omitir segredos. Em clones Git, confira com `git ls-files` e `git check-ignore` se os destinos pessoais estão fora do índice e ignorados. Se estiverem rastreados ou expostos, pare antes da coleta e oriente a migração do README.
+
+Se faltar `entrada-aios.md`, copie `modelos/entrada-aios.md` para a raiz. Se já existir, preserve e faça backup antes de editar. Compare Q1-Q7 com o modelo. Marcadores de resposta, amostra e prioridade são campos vazios.
 
 - **Tudo preenchido** -> pule a Etapa 2, vá para a Etapa 3 (montagem).
 - **Algumas preenchidas** -> pergunte ao usuário: "Vejo que Q1, Q3, Q4 estão respondidas. Quer preencher o restante agora ou montar a partir do que já existe?" A escolha é dele.
@@ -57,15 +59,15 @@ Domínio 3 (Calendário) é inferido automaticamente da Q5: Gmail -> Google Cal;
 
 ### Etapa 3: Montar o conjunto de arquivos do Dia 1
 
-Quando o intake estiver completo, gere estes arquivos (ou atualize se estiver reexecutando). Faça backup dos originais em `arquivos/intake-{YYYY-MM-DD-HHMM}/` se algum já existir.
+Crie as pastas necessárias. Na reexecução, altere apenas campos afetados por respostas novas ou modificadas. Preserve edições manuais. Se houver conflito, pergunte antes de substituir. Faça backup antes de alterar cada original em uma pasta exclusiva sob `arquivos/intake-{YYYY-MM-DD-HHMMSS}/`, mantendo os caminhos relativos. Sem mudanças, não escreva nada.
 
 1. **`contexto/sobre-mim.md`** - a partir da Q1 (identidade, papel) + Q7 (top_pain). Um parágrafo curto para cada.
 2. **`contexto/sobre-negocio.md`** - a partir da Q1 (oferta, ICP) + Q4 (modelo de receita). Um parágrafo.
 3. **`contexto/prioridades.md`** - a partir da Q3. Lista numerada, uma linha por prioridade.
 4. **`referencias/voz.md`** - a partir da Q2. Cole amostras literalmente com um cabeçalho curto explicando o uso ("Combine este registro ao rascunhar; não finja a voz em conteúdo externo sem me mostrar primeiro").
-5. **`conexoes.md`** - preencha a tabela de 7 linhas a partir das respostas Q4-Q7. Cada linha recebe `como falo com ele: ainda não conectado`, `detalhe: -`, `verificado: -`. O usuário conecta ferramentas no Dia 2.
-6. **`AGENTS.md`** - preencha todos os placeholders `{{...}}`, incluindo a seção Voz com traços tirados das amostras da Q2 (nunca um estilo genérico). Substitua o nome do usuário, prioridade declarada, resumo do registro de voz e um breve resumo de conexões. Não toque em `CLAUDE.md` nem `GEMINI.md` - são espelhos que apenas importam `AGENTS.md`.
-7. **`decisoes/registro.md`** - acrescente a primeira entrada, no formato do arquivo: `## {AAAA-MM-DD} - Instalei o SOIA`, com a decisão (usar o SOIA como sistema de trabalho), o porquê (a prioridade nº 1 da Q3) e o responsável (o usuário). Na reexecução, não duplique: só acrescente se ainda não existir.
+5. **`conexoes.md`** - se ausente, copie `modelos/conexoes.md`. Preencha somente nomes ainda marcados como _preenchido por /onboard_ com base em Q4-Q7. Preserve ferramentas existentes, comandos, detalhes, datas, status e linhas adicionais. Nunca reinicie conexões. Se só Q3 mudou, não toque neste arquivo.
+6. Registre os traços observados na Q2 em `referencias/voz.md`. Mantenha os dados pessoais exclusivamente nos arquivos locais. Nunca altere AGENTS.md, CLAUDE.md, GEMINI.md ou modelos.
+7. **`decisoes/registro.md`** - se ausente, copie `modelos/decisoes/registro.md`. Depois acrescente a primeira entrada, no formato do arquivo: `## {AAAA-MM-DD} - Instalei o SOIA`, com a decisão (usar o SOIA como sistema de trabalho), o porquê (a prioridade nº 1 da Q3) e o responsável (o usuário). Na reexecução, não duplique: só se ausente, copie `modelos/decisoes/registro.md`. Depois acrescente se ainda não existir.
 
 ### Etapa 4: A tela de fechamento
 
@@ -100,7 +102,7 @@ A pergunta de Mudança de Padrão semeia o framework de Mindset antes de `/level
 ## Verificação (para o implementador)
 
 - Teste frio: clone um kit novo, execute `/onboard`, preencha 7 respostas, a montagem roda, pergunte o prompt "uau"; a resposta cita Q1 + Q3 + Q7 especificamente. Genérico = falha.
-- Idempotência: execute `/onboard` novamente com uma prioridade Q3 alterada. Esperado: apenas `contexto/prioridades.md` e a seção de prioridade de `AGENTS.md` são atualizadas; backup criado em `arquivos/intake-{ts}/`.
+- Se só Q3 mudar no formulário, atualize apenas `contexto/prioridades.md` e seu backup. Compare o mapa de conexões antes e depois. O conteúdo deve ser idêntico.
 - Rejeição de voz: digite uma amostra no meio do chat. Esperado: a habilidade recusa e pede colagem.
 
 > *Adaptado de The Three Ms of AI(TM) © 2026 Nate Herk. A linguagem de Mindset usada na tela de fechamento vem de `referencias/framework-3ms.md`.*

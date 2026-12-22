@@ -6,3 +6,20 @@ __pycache__/
 node_modules/
 .claude/settings.local.json
 auditorias/
+
+# Dados da instalação
+/entrada-aios.md
+/conexoes.md
+/contexto/*
+!/contexto/.gitkeep
+/arquivos/*
+!/arquivos/.gitkeep
+/decisoes/
+/referencias/*
+!/referencias/framework-3ms.md
+.env.*
+*.local.md
+.mcp.json
+.codex/config.toml
+.gemini/settings.json
+opencode.json

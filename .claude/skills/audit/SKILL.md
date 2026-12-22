@@ -13,7 +13,7 @@ A primeira execução é a linha de base. Reexecute semanalmente para ver a pont
 
 ## Contexto de hoje
 
-- **Data:** !`date +%Y-%m-%d`
+- **Data:** use a data da sessão em AAAA-MM-DD. No PowerShell, use `Get-Date -Format yyyy-MM-dd` se necessário.
 - **Raiz do projeto:** diretório de trabalho atual
 
 ## Os Quatro Cs (25 pontos cada = 100 total)
@@ -32,12 +32,14 @@ A primeira execução é a linha de base. Reexecute semanalmente para ver a pont
 A auditoria procura **padrões e intenção**, não caminhos exatos. Nomes de arquivo variam. Use Glob e Read para verificar:
 
 **Manual operacional:** `AGENTS.md` (raiz, canônico), `CLAUDE.md` / `GEMINI.md` (espelhos que só importam), `CLAUDE.local.md` (gitignored).
+Ignore modelos em `modelos/` como evidência de personalização. Em configurações locais, verifique só a estrutura, sem exibir valores sensíveis.
+
 **Memória:** `MEMORY.md` (raiz), `~/.claude/projects/<id>/memory/MEMORY.md` ou pasta `memory/`.
-**Habilidades:** `.claude/skills/*/SKILL.md` - contagem + frontmatter. Atalhos em `.agents/skills/`, `.opencode/command/` e `.gemini/commands/` apontam para a mesma habilidade - não conte em dobro.
-**Agentes:** `.claude/agents/*.md` - contagem + frontmatter.
+**Habilidades:** `.claude/skills/*/SKILL.md` e `.agents/skills/*/SKILL.md` (uma vez por nome) - contagem + frontmatter. Atalhos em `.agents/skills/`, `.opencode/command/` e `.gemini/commands/` apontam para a mesma habilidade - não conte em dobro.
+**Agentes:** `.claude/agents/*.md` ou `.codex/agents/*.toml` - contagem + frontmatter.
 **Mecanismos de conexão** (qualquer um destes = "acessível"):
 - MCPs: `.mcp.json`, `.claude/settings.json` (chave mcpServers), `.claude/settings.local.json`, `.codex/config.toml`, `opencode.json`, `.gemini/settings.json`
-- Scripts de API: `scripts/*.py|.js|.ts` documentados em CLAUDE.md
+- Scripts de API documentados em AGENTS.md ou conexoes.md
 - Pipelines de exportação: `data/`, `imports/`, `exports/` com script de atualização + timestamp da última execução
 - Chaves de API + guia de referência: entradas `.env` + `referencias/{ferramenta}-api.md` correspondente
 
@@ -92,9 +94,9 @@ Uma conexão "acessível" conta por QUALQUER mecanismo: MCP, script, pipeline de
 
 | Critério | Pontos | Como detectar |
 |---|---|---|
-| 3+ habilidades instaladas | 10 | Conte `.claude/skills/*/SKILL.md` |
+| 3+ habilidades instaladas | 10 | Conte `.claude/skills/*/SKILL.md` e `.agents/skills/*/SKILL.md` (uma vez por nome) |
 | 1+ habilidade criada pelo usuário | 10 | Nomes de habilidades que não estejam em: `onboard`, `audit`, `level-up`, `skill-creator`, `skill-builder`, `decision`, `connect`, `connect-check`, `memory-prune`, `scaffold-skill`, `scaffold-agent`, `draft`, `standup` (kit canônico + habilidades enviadas pela Anthropic) |
-| 1+ agente definido | 5 | Conte `.claude/agents/*.md` >= 1 |
+| 1+ agente definido | 5 | Conte `.claude/agents/*.md` ou `.codex/agents/*.toml` >= 1 |
 
 #### Cadência (25 pts)
 

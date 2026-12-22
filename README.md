@@ -23,7 +23,15 @@ Prefere outra IA? Veja a tabela abaixo. O kit funciona igual.
 
 ---
 
+## Privacidade e atualização
+
+Use uma pasta privada. Os formulários públicos em `modelos/` ficam em branco. O onboarding cria cópias locais ignoradas pelo Git. O agente ainda pode ler esses arquivos. Anonimize amostras e nunca cole credenciais.
+
+Se já usa uma versão anterior, faça backup privado antes de atualizar. Evite atualizar por `git pull` na pasta personalizada. O Git pode transferir suas edições para os modelos públicos. Use um clone novo em outra pasta. Copie seus arquivos pessoais para os mesmos caminhos na raiz, incluindo contexto, voz, conexões, formulário e decisões. Transfira os dados pessoais do antigo AGENTS.md para contexto/. Mantenha os novos manuais e modelos intactos. Confira o mapa antes de refazer a entrevista. O .gitignore não remove dados do histórico. Se publicou segredos, revogue-os.
+
 ## Começo rápido
+
+**No Codex**, abra a raiz do kit como projeto. Use `$onboard`, `$audit` e `$level-up` nos passos abaixo. Se o atalho não aparecer, peça em linguagem natural e indique o AGENTS.md da raiz.
 
 1. **Baixe o kit.** No terminal, dentro da pasta onde você guarda projetos:
    ```
@@ -118,7 +126,7 @@ O kit é enxuto de propósito. As habilidades são ferramentas de pensamento, n�
 
 | Habilidade | Tipo | Quando rodar |
 |---|---|---|
-| `/onboard` | Configuração (uma vez) | Dia 1. Entrevista de 7 perguntas. Monta os arquivos de contexto e preenche o `AGENTS.md`. Pode rodar de novo quando quiser. |
+| `/onboard` | Configuração (uma vez) | Dia 1. Entrevista de 7 perguntas. Monta os arquivos de contexto locais. Pode rodar de novo quando quiser. |
 | `/audit` | Semanal | Dia 7, depois toda semana. Nota de 0 a 100 nos Quatro Cs e as 3 lacunas que mais rendem. Só lê, não altera nada. |
 | `/level-up` | Semanal | Dia 14, depois toda semana. Entrevista dos Três Ms. Uma execução = um artefato entregue. |
 
@@ -132,13 +140,13 @@ O kit é enxuto de propósito. As habilidades são ferramentas de pensamento, n�
 meu-soia/
 ├── README.md
 ├── LICENCA
-├── AGENTS.md                        <- Manual canônico do sistema (preenchido pelo /onboard)
+├── AGENTS.md                        <- Manual canônico do sistema (sem dados pessoais)
 ├── CLAUDE.md                        <- Espelho para Claude Code (importa AGENTS.md)
 ├── GEMINI.md                        <- Espelho para Gemini CLI (importa AGENTS.md)
 ├── EXPANSOES.md                     <- O que adicionar conforme você cresce
 ├── entrada-aios.md                  <- Respostas do /onboard. Edite e rode de novo quando quiser.
 ├── conexoes.md                      <- Mapa de todo sistema que o SOIA acessa
-├── contexto/                        <- Sobre você e seu negócio (preenchido pelo /onboard)
+├── contexto/                        <- Sobre você e seu negócio (sem dados pessoais)
 ├── referencias/
 │   └── framework-3ms.md             <- Como pensar sobre trabalho com IA
 ├── decisoes/
